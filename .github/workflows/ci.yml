@@ -37,9 +37,12 @@ jobs:
             sleep 1
           done
 
-      - name: Run tests and generate HTML report
+      - name: Run tests and generate timestamped HTML report
         run: |
-          pytest -q --html=report.html --self-contained-html
+          REPORT="report-$(date +%Y%m%d-%H%M%S).html"
+          echo "Generating report: $REPORT"
+          pytest -q --html="$REPORT" --self-contained-html
+          echo "REPORT_NAME=$REPORT" >> $GITHUB_ENV
 
       - name: Upload server log on failure
         if: failure()
@@ -52,4 +55,11 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: pytest-report
-          path: report.html
+          path: ${{ env.REPORT_NAME }}
+
+      - name: Upload reports directory
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: pytest-reports
+          path: reports/
