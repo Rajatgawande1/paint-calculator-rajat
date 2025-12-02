@@ -45,11 +45,11 @@ To make it easier on everybody, it's best if we use a PR to diff what work was c
 4. Include any other text in a file - which tests would be suited for a different level of execution, or any problems encountered...etc
 5. Send the link to the PR
 
-===============================================================================
+==============================================================================================================================================
 
 ## Running Tests
 
-Quick instructions to run the app and automated tests locally, and notes about CI.
+Instructions to run the app and automated tests locally, and notes about CI.
 
 Running locally (Windows / PowerShell)
 
@@ -114,8 +114,6 @@ Troubleshooting
 - If Playwright raises "Event loop is closed" or similar when running locally, try running the tests in a fresh Python process and ensure Playwright installation succeeded: `python -m playwright install`.
 - For faster UI tests you can reduce the client delay in `paint_calculator/static/js/result-injector.js` or control it via the `?test=true` query string which the tests already use.
 
-If you want, I can add a short section with the exact `git` commands for pushing to a remote and creating a PR, or add a small CI status badge to this README.
-
 **Test Plan & Automation**
 
 - **Detailed test plan:** See `TEST_PLAN.md` for the full test plan, mapping of automated tests, execution levels, problems encountered.
@@ -177,5 +175,3 @@ Test-mode fast-path: Added a ?test=true fast-path in result-injector.js to reduc
 Page Object Model (POM): Centralized selectors and UI interactions into POM classes (pages) to make locators maintainable and reduce flakiness.
 
 Failure artifacts & reporting: Added pytest-html to dev deps, a conftest.py hook to capture Playwright page screenshots on failure into screenshots, and updated CI (ci.yml) to generate timestamped HTML reports and upload reports as artifacts.
-
-Documentation: Added TEST_PLAN.md and updated README.md with commands, report instructions, and where to find artifacts.
