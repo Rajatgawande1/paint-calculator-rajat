@@ -45,4 +45,64 @@ To make it easier on everybody, it's best if we use a PR to diff what work was c
 
 ## Running Tests
 
-Write instructions for how a user executes the automated tests you created.
+Quick instructions to run the app and automated tests locally, and notes about CI.
+
+Running locally (Windows / PowerShell)
+
+- Install the package and dev dependencies:
+
+```powershell
+python -m pip install -e .
+python -m pip install -r requirements-dev.txt
+```
+
+- Install Playwright browsers (one-time):
+
+```powershell
+python -m playwright install
+```
+
+- Start the Flask app (keep this terminal open):
+
+```powershell
+python -m paint_calculator.run
+# app will be available at http://127.0.0.1:9200
+```
+
+- Run the API-only tests (fast):
+
+```powershell
+python -m pytest -q tests/playwright_tests/test_paint_calculator.py::test_api_positive_and_negative
+```
+
+- Run the full UI E2E test (requires Playwright browsers + server running):
+
+```powershell
+python -m pytest -q tests/playwright_tests/test_paint_calculator.py::test_ui_end_to_end
+```
+
+- Generate an HTML test report for all tests (saved as `report.html`):
+
+```powershell
+python -m pytest -q --html=report.html --self-contained-html
+# Open `report.html` in your browser to view results
+```
+
+Notes about the tests
+- The client JS `paint_calculator/static/js/result-injector.js` has a small test-mode fast-path: when the results page URL contains `?test=true` the client will use a short delay before calling the API (this makes UI tests faster and more reliable). The UI test appends this query string before submitting to the results page.
+- If you see connection errors in Playwright tests, ensure the Flask server is running and reachable on `127.0.0.1:9200`.
+
+CI (GitHub Actions)
+
+- A workflow at `.github/workflows/ci.yml` was added. It:
+	- checks out the code, sets up Python,
+	- installs the package and `requirements-dev.txt`,
+	- installs Playwright browsers,
+	- starts the Flask server in the background and waits for it to accept connections,
+	- runs `pytest` (the same test suite as above), and prints the server log on failure.
+
+Troubleshooting
+- If Playwright raises "Event loop is closed" or similar when running locally, try running the tests in a fresh Python process and ensure Playwright installation succeeded: `python -m playwright install`.
+- For faster UI tests you can reduce the client delay in `paint_calculator/static/js/result-injector.js` or control it via the `?test=true` query string which the tests already use.
+
+If you want, I can add a short section with the exact `git` commands for pushing to a remote and creating a PR, or add a small CI status badge to this README.

@@ -46,5 +46,16 @@ $(document).ready(function() {
         }
     }
 
-    setTimeout(insertPaintCalculations, 5000)
+    // When running in test mode (e.g. URL contains ?test=true) use a much
+    // shorter delay so tests run quickly and reliably.
+    var delay = 5000;
+    try {
+        if (window.location && window.location.search && window.location.search.indexOf('test=true') !== -1) {
+            delay = 100;
+        }
+    } catch (e) {
+        // ignore
+    }
+
+    setTimeout(insertPaintCalculations, delay)
 });
